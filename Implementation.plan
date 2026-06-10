@@ -1,0 +1,95 @@
+Plano de Implementação: Álbum de Memórias Vivo de Lyly e Arnaldinho ❤️
+Este documento detalha o design e a estrutura técnica para o site romântico e interativo em homenagem ao relacionamento de Lyandra (Lyly) e Arnaldo (Arnaldinho). O site será desenvolvido como uma aplicação Single-Page autônoma e de alto desempenho, utilizando HTML5 semântico, CSS3 moderno (com variáveis, flexbox/grid, animações personalizadas e design responsivo) e JavaScript (ES6+) para interações dinâmicas e salvamento de dados locais.
+
+Revisão do Usuário Requerida
+IMPORTANT
+
+Sobre as Imagens: Identificamos as três fotos enviadas na pasta de histórico do agente. Nós as copiaremos para a pasta do projeto (assets/) com nomes organizados:
+
+couple_drawing.jpg (Desenho do casal - será usado na seção de Encerramento ou Galeria)
+couple_cinema.jpg (Foto do cinema - será usada na timeline ou Galeria)
+couple_outdoor.jpg (Foto ao ar livre com óculos - será usada na Hero Section)
+Música de Fundo: Usaremos uma melodia instrumental romântica (piano/violão) livre de direitos autorais, carregada via link público (com opção de mute/play no topo do site).
+
+WARNING
+
+O salvamento das novas datas editáveis será feito via localStorage no próprio navegador do usuário, garantindo que as memórias inseridas continuem lá ao recarregar a página.
+
+Perguntas em Aberto
+Nenhuma no momento. Vamos iniciar a construção baseada nos requisitos detalhados e nos elementos visuais fornecidos.
+
+Alterações Propostas
+Inicialização do Projeto
+Criaremos uma estrutura de arquivos limpa no diretório de trabalho:
+
+c:\Users\Lyandra\Documents\criarSite\index.html (Estrutura)
+c:\Users\Lyandra\Documents\criarSite\style.css (Estilos)
+c:\Users\Lyandra\Documents\criarSite\script.js (Lógica e animações)
+c:\Users\Lyandra\Documents\criarSite\assets/ (Imagens e áudio)
+[NEW] 
+index.html
+Responsável pelo HTML5 semântico da página. Conterá as seguintes seções principais:
+
+Header: Controles globais (Música e modo de acessibilidade/visual).
+Hero Section: Foto de destaque, título com partículas de corações flutuantes e botão interativo.
+Contador do Amor: Contador dinâmico contando tempo desde 19/12/2023.
+Nossa História (Timeline): Seção interativa com scroll-animations.
+Outubro 2023 (Instagram)
+04 Nov 2023 (Primeiro Encontro, Kebab vs Rosa de Papel) com efeito divertido.
+Dezembro 2023 (Apaixonando-se)
+19 Dezembro 2023 (Pedido de Namoro) com animação de chuva suave.
+15 Junho 2024 (Primeira Viagem - Pipa)
+Datas Importantes: Exibição em cartões elegantes com modal/formulário para adicionar novas memórias salvas no localStorage.
+Galeria de Fotos: Grid estilo Pinterest com modal lightbox para visualização em tela cheia.
+20 Motivos Pelos Quais Eu Te Amo: Grid de 20 cartões com efeito de flip 3D interativo ao clicar.
+Carta de Amor: Design de carta manuscrita antiga com efeito de selo de cera interativo.
+Mapa da Nossa História: Um mapa ilustrado em SVG interativo destacando os pontos-chave (Praia de Cabo Branco, Tambaú, Pipa, Maranhão) com animações de caminhos de coração.
+Quiz "Quanto Você Conhece a Lyly?": Questionário interativo de 4 perguntas com pontuação, feedback visual (corações ou emojis engraçados) e animações.
+Vídeo de Momentos Especiais: Reprodutor customizado em moldura de Polaroid que permite ao usuário carregar um vídeo local ou colar um link do YouTube.
+Contagem Regressiva: Cronômetro regressivo para 10/07/2026 (Viagem para o Maranhão).
+Encerramento: Foto final ao pôr do sol com chuva constante de pétalas e corações no canvas.
+[NEW] 
+style.css
+Estilo visual premium seguindo a paleta de cores solicitada:
+
+Variáveis de Cores:
+--pink-light: #F8D7E8 (Rosa bebê)
+--red-soft: #E63946 (Vermelho suave)
+--white: #FFFFFF
+--pink-dark: #d88ba8 (Contraste)
+--bg-gradient: Linear gradient suave entre rosa bebê e branco para um visual elegante.
+Tipografia:
+Títulos: Google Fonts Playfair Display ou Sacramento (para títulos ultra-românticos estilo manuscrito).
+Corpo: Google Fonts Inter ou Outfit para leitura confortável.
+Efeitos Premium:
+Glassmorphism nas seções para visual moderno (transparência suave e desfoque de fundo).
+Flip 3D nos 20 cartões de motivos.
+Efeito de chuva de pétalas/corações sobreposta.
+Efeito chuvoso animado em CSS/SVG específico para o cartão do pedido de namoro.
+Scroll Animations (Fade-in e Slide-up dinâmicos usando IntersectionObserver).
+[NEW] 
+script.js
+Lógica em JS moderno:
+
+Canvas de Partículas: Sistema de renderização em 2D para corações e pétalas de rosas caindo suavemente em segundo plano, sem degradar o desempenho.
+Contadores de Tempo:
+Contador progressivo desde 19/12/2023 20:00.
+Contador regressivo até 10/07/2026 08:00.
+Controle de Música: Lógica de play/pause do áudio de fundo com animação visual no botão do menu.
+Timeline e Efeito de Revelação: Ativação de classes CSS ao rolar a página.
+Cartões de Memórias:
+Carregamento inicial das datas padrão.
+Salvamento/edição no localStorage e renderização dinâmica de novos cards criados pelo usuário.
+Quiz: Lógica de navegação de perguntas, pontuação e animações de vitória (com efeitos confetti em JS nativo).
+Galeria Pinterest: Lógica de abertura do modal Lightbox com navegação anterior/próxima imagem.
+Plano de Verificação
+Testes Manuais (no Navegador)
+Carregamento inicial: Validar se as imagens e as fontes do Google carregam perfeitamente.
+Responsividade: Verificar o layout em resoluções de Mobile (375px), Tablet (768px) e Desktop (1200px+).
+Contador Progressivo: Verificar se o cálculo de anos, meses, dias e horas bate exatamente com a data de 19/12/2023.
+Contador Regressivo: Verificar se a contagem para 10/07/2026 funciona corretamente segundo a segundo.
+Timeline e Efeitos: Rolar a página e atestar se os cards aparecem de forma suave e cinematográfica.
+Quiz: Fazer o quiz respondendo correto e incorretamente, analisando as telas de feedback.
+Adicionar Memórias: Adicionar um novo cartão de memória, recarregar a página e confirmar se ele permanece salvo.
+20 Motivos: Clicar em cada um para garantir que o efeito 3D de rotação está fluido.
+Música: Clicar no botão para iniciar a música e pausá-la, observando o status.
