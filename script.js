@@ -115,11 +115,11 @@ let pendingPlay  = false;
 // Chamado automaticamente pela API quando carregada
 window.onYouTubeIframeAPIReady = function () {
   ytPlayer = new YT.Player('yt-hidden-player', {
-    videoId: '5X-d3pxJWQc',   // Rock With You — Michael Jackson
+    videoId: 'AiIBKcd4m5Q',   // Nossa Música
     playerVars: {
       autoplay:        0,
       loop:            1,
-      playlist:        'ZFlpVBFSEis',
+      playlist:        'AiIBKcd4m5Q',
       controls:        0,
       disablekb:       1,
       rel:             0,
@@ -151,7 +151,7 @@ window.onYouTubeIframeAPIReady = function () {
 function setPlayingState(playing) {
   isPlaying = playing;
   musicBtn.classList.toggle('playing', playing);
-  musicStatus.textContent = playing ? '🎵 Rock With You' : 'Tocar Música';
+  musicStatus.textContent = playing ? '🎵 Nossa Música' : 'Tocar Música';
 }
 
 function startMusic() {
@@ -181,9 +181,6 @@ musicBtn.addEventListener('click', (e) => {
   e.stopPropagation();
   isPlaying ? stopMusic() : startMusic();
 });
-
-});
-
 
 // ==========================================
 // 3. CONTADOR PROGRESSIVO (Desde 19/12/2023)
@@ -444,10 +441,10 @@ const nextBtn = document.querySelector('.next-btn');
 
 let currentGalleryIndex = 0;
 const galleryImages = [
-  { src: 'assets/couple_pipa.jpg', caption: 'Água de Coco em Pipa 🥥' },
-  { src: 'assets/media__1781053695269.jpg', caption: 'Nosso Desenho Lindo ❤️' },
-  { src: 'assets/media__1781053695510.jpg', caption: 'Cinema e Sorrisos 🎬' },
-  { src: 'assets/media__1781053695589.jpg', caption: 'Tarde Ensolarada Juntos ☀️' }
+  { src: 'IMG_2551.JPG', caption: 'Água de Coco em Pipa 🥥' },
+  { src: '875ab7a7-b1cc-4a7b-8d6c-a39037643ece.jpg', caption: 'Nosso Desenho Lindo ❤️' },
+  { src: 'IMG_3426.jpg', caption: 'Cinema e Sorrisos 🎬' },
+  { src: 'IMG_2551.JPG', caption: 'Tarde Ensolarada Juntos ☀️' }
 ];
 
 galleryItems.forEach(item => {
